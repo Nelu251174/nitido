@@ -33,6 +33,14 @@ describe('workspace navigation redesign',()=>{
     }
     expect(container.querySelector('a[href="/client#sec-form"]')).not.toBeNull();
   });
+  it('opens the partner case list inside the firm workspace',async()=>{
+    route.pathname='/firma/dosare';
+    await render(<WorkspaceNav role="firma"/>);
+    const link=container.querySelector('a[href="/firma/dosare"]');
+    expect(link?.getAttribute('aria-current')).toBe('page');
+    expect(link?.textContent).toContain('Dosarele mele');
+    expect(container.querySelector('a[href="/dosare"]')).toBeNull();
+  });
   it('keeps Angajați inside the partner workspace and highlights it',async()=>{
     route.pathname='/firma/angajati';
     await render(<WorkspaceNav role="firma"/>);
