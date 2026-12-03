@@ -38,7 +38,8 @@ describe('workspace navigation redesign',()=>{
     await render(<WorkspaceNav role="firma"/>);
     const link=container.querySelector('a[href="/firma/dosare"]');
     expect(link?.getAttribute('aria-current')).toBe('page');
-    expect(link?.textContent).toContain('Dosarele mele');
+    expect(link?.textContent).toBe('Dosarele mele');
+    expect(container.querySelector('.workspace-nav')?.textContent).not.toContain('NEW');
     expect(container.querySelector('a[href="/dosare"]')).toBeNull();
   });
   it('keeps Angajați inside the partner workspace and highlights it',async()=>{

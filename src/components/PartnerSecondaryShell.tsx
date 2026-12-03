@@ -12,6 +12,7 @@ import {UiElement,UiText} from '@/components/UiText';
 const secondaryPartnerRoutes=new Set([
   '/firma/angajati',
   '/firma/dosare',
+  '/remedieri',
   '/firma/programari',
   '/firma/intervale-libere',
   '/firma/planificare',

@@ -329,3 +329,13 @@ body:has(.nitido-language-bar) .client-preview .client-preview-language { displa
  .client-preview .client-preview-language .nitido-language-selector > span { display:none; }
  .client-preview .client-preview-language select { width:116px; max-width:116px; min-height:34px; padding:5px 7px; font-size:16px; }
 }
+
+.client-preview .assessment-workspace .assisted-journey {
+  background: var(--client-surface);
+  border-color: var(--client-line);
+  color: var(--client-ink);
+}
+.client-preview .assessment-workspace .booking-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.client-preview .assessment-workspace .booking-fields > label { min-width: 0; }
