@@ -43,7 +43,7 @@ function CaseJobs({listHref}: {listHref: string}) {
   }, []);
 
   return <main id="main-content">
-    <Link href={listHref} className="v2-btn v2-btn-secondary my-4"><span aria-hidden="true">←</span> <UiText text="Vezi toate dosarele · NEW"/></Link>
+    <Link href={listHref} className="v2-btn v2-btn-secondary my-4"><span aria-hidden="true">←</span> <UiText text="Dosarele mele"/></Link>
     <header className="section-heading"><h1 className="workspace-title"><UiText text="Probleme și remedieri"/></h1></header>
     {error && <p role="alert"><UiText text={error}/></p>}
     {!error && !jobs && <p role="status"><UiText text="Se încarcă…"/></p>}

@@ -7,7 +7,6 @@ import {UiText,UiElement} from '@/components/UiText';
 import {hasAdminPermission,type AdminIdentity,type AdminPermission,type AdminRole} from '@/lib/adminRolesShared';
 import {CLIENT_NAVIGATION_ITEMS,clientActiveNavigationHref} from '@/lib/clientNavigation';
 import {DesignIcon,type DesignIconName} from './DesignIcon';
-import {NewBadge} from './NewBadge';
 import {OperationalInbox} from './OperationalInbox';
 import {useMessageInbox} from './useMessageInbox';
 
@@ -138,7 +137,7 @@ export function WorkspaceNav({role='client',onNavigate,adminIdentity}:{
       ? path===targetPath&&hash===(targetHash?'#'+targetHash:'')
       : activeHref===item.href||(!['/admin','/client'].includes(item.href)&&Boolean(activeHref?.startsWith(item.href+'/')));
     const current=secondary?(path===targetPath?'location':undefined):selected?'page':undefined;
-    const content=<><DesignIcon name={item.icon} size={22}/><span className="workspace-nav-copy"><span className="workspace-nav-label"><UiText text={item.label}/></span>{role==='firma'&&['/firma/dosare','/firma/programari','/firma/planificare','/firma/intervale-libere'].includes(item.href)&&<NewBadge/>}</span>{item.label==='Mesaje'&&unread>0&&<UiElement as="span" role="status" aria-label={`${unread} mesaje necitite`} className="workspace-unread-count ml-auto rounded-full bg-[var(--nitido-brand-dark)] px-2 py-0.5 text-xs font-bold text-white">{unread}</UiElement>}</>;
+    const content=<><DesignIcon name={item.icon} size={22}/><span className="workspace-nav-copy"><span className="workspace-nav-label"><UiText text={item.label}/></span></span>{item.label==='Mesaje'&&unread>0&&<UiElement as="span" role="status" aria-label={`${unread} mesaje necitite`} className="workspace-unread-count ml-auto rounded-full bg-[var(--nitido-brand-dark)] px-2 py-0.5 text-xs font-bold text-white">{unread}</UiElement>}</>;
     if(targetHash)return <a key={item.href} className="workspace-nav-item" href={item.href} onClick={()=>activate(item.href)} aria-current={current}>{content}</a>;
     return <Link key={item.href} className="workspace-nav-item" href={item.href} onClick={()=>activate(item.href)} aria-current={current}>{content}</Link>;
   }
