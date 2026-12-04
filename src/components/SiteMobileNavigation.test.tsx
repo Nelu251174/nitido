@@ -46,7 +46,7 @@ it.each(['client', 'firma'] as const)('preserves the %s account destinations on 
   expect(hrefs).toEqual(role === 'firma' ? ['/', '/firma', '/firma/mesaje', '/firma'] : ['/', '/client/rezervari', '/client/mesaje', '/client/cont']);
 });
 
-it.each(['/dosare', '/remedieri'])('uses account navigation on %s and keeps guest navigation available', async path => {
+it.each(['/dosare', '/remedieri', '/colaborari', '/echipa', '/invitatie'])('uses account navigation on %s and keeps guest navigation available', async path => {
   state.path = path;
   await render();
   expect(container.querySelectorAll('nav a')).toHaveLength(4);
