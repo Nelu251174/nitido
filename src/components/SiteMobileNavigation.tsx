@@ -31,7 +31,7 @@ export function SiteMobileNavigation() {
 
 function PublicNavigation({pathname}: {pathname: string}) {
   const {user} = useCurrentUser();
-  if (user && (pathname === "/remedieri" || pathname === "/dosare")) return null;
+  if (user && ["/remedieri", "/dosare", "/colaborari", "/echipa", "/invitatie"].includes(pathname)) return null;
   const firm = user?.role === "firma";
   const items: {icon: DesignIconName; label: string; href: string; active: boolean}[] = [
     {icon: "home", label: "Acasă", href: "/", active: pathname === "/"},

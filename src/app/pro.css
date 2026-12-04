@@ -1,5 +1,5 @@
 .design-header:has(.pro-header-link[aria-current="page"]) {
-  background: #F7F3EC;
+  background: var(--nitido-canvas);
 }
 .pro-header-link {
   background: var(--nitido-brand) !important;
@@ -27,9 +27,9 @@
 }
 .pro-public,
 .pro-app {
-  --pro-surface: #f7f3ec;
-  --pro-field-surface: #fbf7ef;
-  --line: #ddd4c5;
+  --pro-surface: var(--nitido-canvas);
+  --pro-field-surface: var(--nitido-surface);
+  --line: #dfe7e2;
   --muted: #52616a;
   color: var(--ink);
   font-family: var(--font-inter), sans-serif;
@@ -114,7 +114,7 @@
   padding: 18px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: var(--pro-surface, #f7f3ec);
+  background: var(--pro-surface, var(--nitido-canvas));
 }
 .pro-preview .pro-stat {
   background: #ffffff08;
@@ -151,7 +151,7 @@
   margin-top: 28px;
 }
 .pro-card {
-  background: var(--pro-surface, #f7f3ec);
+  background: var(--pro-surface, var(--nitido-canvas));
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 24px;
@@ -208,7 +208,7 @@
 .pro-select {
   border: 1px solid var(--line);
   border-radius: 9px;
-  background: var(--pro-field-surface, #fbf7ef);
+  background: var(--pro-field-surface, var(--nitido-surface));
   padding: 11px 12px;
   min-height: 44px;
   width: 100%;
@@ -260,7 +260,7 @@
 .pro-sidebar {
   padding: 28px 18px;
   border-right: 1px solid var(--line);
-  background: var(--pro-surface, #f7f3ec);
+  background: var(--pro-surface, var(--nitido-canvas));
 }
 .pro-sidebar a {
   display: block;
@@ -313,7 +313,7 @@
   justify-content: space-between;
   gap: 18px;
   flex-wrap: wrap;
-  background: var(--pro-surface, #f7f3ec);
+  background: var(--pro-surface, var(--nitido-canvas));
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 18px;
@@ -334,7 +334,7 @@
 }
 .pro-empty {
   padding: 40px 24px;
-  background: var(--pro-surface, #f7f3ec);
+  background: var(--pro-surface, var(--nitido-canvas));
   border: 1px dashed var(--line);
   border-radius: 14px;
   color: var(--muted);

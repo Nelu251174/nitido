@@ -1,9 +1,13 @@
-/* Cream workspace requested for the sandbox review. Layout and brand actions stay shared. */
+:root {
+  --nitido-canvas: #f4f6f5;
+  --nitido-surface: #fff;
+  --nitido-rail: #102c25;
+}
 :is(.operations-layout, .board-page, .approved-client, .pro-app) {
-  --workspace-cream: #f7f3ec;
-  --workspace-rail: #f1ece3;
+  --workspace-cream: var(--nitido-canvas);
+  --workspace-rail: var(--nitido-rail);
   --mist: var(--workspace-cream);
-  --line: #ded8ce;
+  --line: #dfe7e2;
   --muted: #52616a;
   color-scheme: light;
   color: var(--ink);
@@ -20,8 +24,8 @@
     .operations-layout.screen-business, .operations-layout.screen-calendar,
     .board-page.board-firm, .board-page.board-admin, .approved-client,
     .operations-layout, .pro-shell) > aside {
-  background: var(--workspace-rail, #f1ece3);
-  color: var(--ink);
+  background: var(--workspace-rail, var(--nitido-rail));
+  color: #eaf3ee;
   border-color: var(--line);
 }
 
@@ -29,7 +33,7 @@
     .operations-layout.screen-business, .operations-layout.screen-calendar,
     .board-page.board-firm, .board-page.board-admin, .approved-client) > aside
   :is(a, button, summary, .design-wordmark) {
-  color: var(--ink);
+  color: #eaf3ee;
 }
 
 :is(.operations-layout.role-client, .operations-layout.role-firma,
@@ -37,21 +41,21 @@
     .board-page.board-firm, .board-page.board-admin, .approved-client) > aside
   :is(.text-muted, .text-xs, .sidebar-user span, .board-role, .board-help,
       .professional-nav p, .professional-nav small, .board-sidebar-note p) {
-  color: var(--muted);
+  color: #c9dbd0;
 }
 
 :is(.operations-layout.role-client, .operations-layout.role-firma,
     .operations-layout.screen-business, .operations-layout.screen-calendar,
     .board-page.board-firm, .board-page.board-admin, .approved-client) > aside
   :is(.design-wordmark span, .design-wordmark span span, a.font-display span, .text-aqua) {
-  color: var(--nitido-brand-dark);
+  color: #88dcb6;
 }
 
 :is(.operations-layout.role-client, .operations-layout.role-firma,
     .operations-layout.screen-business, .operations-layout.screen-calendar,
     .board-page.board-firm, .board-page.board-admin, .approved-client) > aside
   :is(.workspace-nav, .operations-section-nav) a {
-  color: var(--ink);
+  color: #eaf3ee;
 }
 
 :is(.operations-layout.role-client, .operations-layout.role-firma,
@@ -67,34 +71,34 @@
     .operations-layout.screen-business, .operations-layout.screen-calendar,
     .board-page.board-firm, .board-page.board-admin, .approved-client) > aside
   :is(.workspace-menu-toggle, .board-sidebar-note, button[aria-label=Meniu], nav.hidden) {
-  background: #fff;
-  color: var(--ink);
+  background: #1b3e30;
+  color: #eaf3ee;
   border-color: var(--line);
 }
-.approved-client > aside nav.hidden button { color: var(--ink); }
+.approved-client > aside nav.hidden button { color: #eaf3ee; }
 
 :is(.operations-layout.role-client, .operations-layout.role-firma,
     .operations-layout.screen-business, .operations-layout.screen-calendar,
     .board-page.board-firm, .board-page.board-admin, .approved-client) > aside
   :is(a, button, summary):focus-visible {
-  outline: 2px solid var(--nitido-brand-dark);
+  outline: 2px solid #b5e9cc;
   outline-offset: 3px;
 }
 
 :is(.operations-layout, .board-page, .approved-client, .pro-app)
   :is(.board-topbar, .operations-topbar) {
-  background: #fffdf9;
+  background: var(--nitido-surface);
   border-color: var(--line);
   color: var(--muted);
 }
-.board-page > header { background: #fffdf9; border-color: var(--line); }
+.board-page > header { background: var(--nitido-surface); border-color: var(--line); }
 
 .assisted-journey {
   margin: 20px 0;
   padding: clamp(18px, 3vw, 28px);
   border: 1px solid var(--line);
   border-radius: 18px;
-  background: #fffdf9;
+  background: var(--nitido-surface);
   color: var(--ink);
   min-width: 0;
   overflow-wrap: anywhere;
@@ -117,7 +121,7 @@
   .assisted-entry > a { width: 100%; max-width: none; }
 }
 
-/* Navigation labels and NEW badges occupy separate lines, even in a narrow rail. */
+/* Navigation labels wrap in a narrow rail. */
 :is(.approved-client > aside, .operations-sidebar, .board-sidebar) .workspace-nav > a.workspace-nav-item {
   flex: 0 0 auto;
   min-width: 0;
@@ -194,9 +198,9 @@
   .portfolio-toolbar > label, .portfolio-toolbar > .v2-btn { width: 100%; }
 }
 
-/* Keep the approved cream visible on child surfaces as well as the page root. */
+/* Separate the neutral canvas from white content surfaces. */
 :is(.operations-layout, .board-page, .approved-client, .pro-app) {
-  --workspace-surface: #fbf7ef;
+  --workspace-surface: var(--nitido-surface);
 }
 :is(.operations-layout, .board-page, .approved-client) > main,
 .operations-layout > .operations-main,
@@ -209,13 +213,9 @@
       .mobile-workspace-nav) {
   background: var(--workspace-surface);
 }
-:is(.operations-layout, .board-page, .approved-client) > header,
-:is(.operations-layout, .board-page, .approved-client) > aside
-  :is(.workspace-menu-toggle, .board-sidebar-note, button[aria-label=Meniu], nav.hidden) {
-  background: var(--workspace-surface);
-}
+:is(.operations-layout, .board-page, .approved-client) > header { background: var(--workspace-surface); }
 
-/* Accessible text keeps the approved green/cream backgrounds and geometry. */
+/* Accessible text keeps the green and neutral backgrounds and geometry. */
 :root { --muted: #52616a; }
 :is(.design-button, .v2-btn-primary, .live-price-estimator .estimator-option-active,
   .schedule-team-tabs button.active, .schedule-view-controls button[aria-pressed=true],
@@ -266,7 +266,7 @@ main [class*="text-[#7b847e]"] { color: #52616a; }
     gap: 4px;
     padding: 8px max(8px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
     border-top: 1px solid #d8d7d0;
-    background: #fbf7ef;
+    background: var(--nitido-surface);
   }
   .client-mobile-navigation > a {
     display: flex;
@@ -296,7 +296,7 @@ main [class*="text-[#7b847e]"] { color: #52616a; }
 }
 
 /* Season planning keeps long labels usable at narrow widths. */
-.season-intro { padding:20px; margin-block:20px; border:1px solid var(--line); border-radius:14px; background:var(--workspace-surface,#fbf7ef); }
+.season-intro { padding:20px; margin-block:20px; border:1px solid var(--line); border-radius:14px; background:var(--workspace-surface,var(--nitido-surface)); }
 .season-intro p { line-height:1.7; margin-block:8px; }
 .season-intro a,.planning-links a { text-decoration:underline; text-underline-offset:3px; }
 .planning-controls,.planning-links { display:flex; flex-wrap:wrap; gap:12px; margin-block:20px; align-items:end; }

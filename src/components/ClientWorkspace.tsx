@@ -116,7 +116,7 @@ export type ClientWorkspaceSection = "home" | "bookings" | "payments" | "account
 const secondaryClientRoutes = new Set([
   '/client/planul-casei', '/client/rutina', '/client/beneficiar', '/client/firme-preferate',
   '/client/descrie-prin-poze', '/client/alerte-disponibilitate', '/client/pregatire-oaspeti',
-  '/client/evaluari-lucrari', '/client/evaluari', '/remedieri', '/dosare',
+  '/client/evaluari-lucrari', '/client/evaluari', '/remedieri', '/dosare', '/colaborari', '/echipa', '/invitatie',
 ]);
 
 /** Adds the client frame only to existing child pages that have no workspace shell. */

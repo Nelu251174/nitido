@@ -22,7 +22,7 @@ export function AdminProviderScore({ canManage = false }: { canManage?: boolean 
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Regula nu a putut fi salvată.'); }
     finally { setBusy(false); }
   }
-  return <section className="workspace-panel space-y-4" style={{ background: 'var(--admin-surface, #f7f3ec)', border: '1px solid var(--admin-line, #ddd4c5)', borderRadius: 20, padding: 24, minWidth: 0 }}>
+  return <section className="workspace-panel space-y-4" style={{ background: 'var(--admin-surface, var(--nitido-canvas))', border: '1px solid var(--admin-line, #ddd4c5)', borderRadius: 20, padding: 24, minWidth: 0 }}>
     <h2 className="text-xl font-bold">Provider Score — observare</h2>
     <p>Compară calitatea pe baza unei reguli explicite și a unei perioade comune. Datele insuficiente rămân nemăsurabile. Scorul nu schimbă alocarea, eligibilitatea sau suspendarea. Marja comercială rămâne separată.</p>
     <button className="v2-btn v2-btn-secondary" disabled={busy} onClick={() => void load()}>{busy ? 'Se încarcă…' : 'Încarcă regulile și rezultatele'}</button>
