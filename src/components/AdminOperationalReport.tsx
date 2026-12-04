@@ -7,7 +7,7 @@ export function AdminOperationalReport(){
  const [report,setReport]=useState<OperationalReport|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  async function load(form:HTMLFormElement){setBusy(true);setError('');setReport(null);try{const query=new URLSearchParams();new FormData(form).forEach((v,k)=>query.set(k,String(v)));const r=await fetch('/api/admin/operational-report?'+query,{cache:'no-store'});const data=await r.json();if(!r.ok)throw Error(data.error??'Raport indisponibil');setReport(data);}catch(e){setError(e instanceof Error?e.message:'Raport indisponibil');}finally{setBusy(false);}}
  const money=(bani:number)=>new Intl.NumberFormat('ro-RO',{style:'currency',currency:'RON'}).format(bani/100);
- return <section id="performanta" className="workspace-panel space-y-4" style={{background:'var(--admin-surface, #f7f3ec)',border:'1px solid var(--admin-line, #ddd4c5)',borderRadius:20,padding:24,minWidth:0}}>
+ return <section id="performanta" className="workspace-panel space-y-4" style={{background:'var(--admin-surface, var(--nitido-canvas))',border:'1px solid var(--admin-line, #ddd4c5)',borderRadius:20,padding:24,minWidth:0}}>
   <h2 className="text-xl font-bold">Performanță operațională și prestatori</h2>
   <p>Analizează lucrările create într-o perioadă și rezultatele cunoscute acum. Reclamațiile confirmate sunt separate de sesizările care încă necesită verificare. Acest raport ajută decizia operatorului; nu introduce un scor nou și nu modifică alocarea Express.</p>
   <form onSubmit={e=>{e.preventDefault();void load(e.currentTarget);}} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

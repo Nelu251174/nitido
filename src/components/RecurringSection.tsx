@@ -8,7 +8,6 @@ import Link from 'next/link';
 import {Field,inputClass,Button} from './ui';
 import {BathroomExtra} from './BathroomExtra';
 import {SeriesChanges} from './SeriesChanges';
-import {NewBadge} from './NewBadge';
 import {CleaningTypeChoice,CleaningTypeLabel} from './CleaningTypeChoice';
 import type {AutomaticCleaningType} from '@/lib/cleaningTypes';
 import {calcServicePrice,validBathroomCount,PRICING_VERSION,SLOT_HOURS,type SpaceType} from '@/lib/pricing';
@@ -204,7 +203,7 @@ export function RecurringSection({ defaults }: { defaults: { street: string; pos
   return (
     <UiElement as="section" id="sec-rutina" className="v2-card p-5 mb-5" aria-label="Rutina casei mele">
       <div className="flex items-center justify-between">
-        <h2 className="font-bold"><UiText text={"Rutina casei mele"}/> <NewBadge/>{" "}
+        <h2 className="font-bold"><UiText text={"Rutina casei mele"}/>{" "}
           <span className="text-[11px] font-bold text-aqua-deep bg-aqua/10 rounded-full px-2 py-0.5 align-middle"><UiText text={"Nitido Repeat"}/></span>
         </h2>
         <button onClick={() => setOpen((o) => !o)} className="text-xs font-display font-bold text-aqua-deep">
