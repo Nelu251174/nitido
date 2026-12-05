@@ -1,18 +1,11 @@
 {
   "complete": true,
-  "languages": 9,
+  "languages": 2,
   "locales": [
-    "bg",
-    "hr",
-    "cs",
-    "da",
-    "nl",
-    "en",
-    "fr",
-    "de",
-    "ro"
+    "ro",
+    "en"
   ],
-  "targetLanguages": 24,
+  "targetLanguages": 2,
   "sourceLanguage": "ro",
   "sourceMessages": 5766,
   "sourceHash": "89c03083487b7669ba956d7d1cdd7f02af7aef39f878f015d45af254cb0124d1",
