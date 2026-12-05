@@ -1,8 +1,8 @@
 /* CLIENT workspace styles. Scoped to the client layout; no partner or public styles. */
 .client-preview {
-  --client-canvas: #f4f6f5;
+  --client-canvas: var(--nitido-canvas);
   --client-surface: #fff;
-  --client-rail: #102c25;
+  --client-rail: var(--nitido-rail);
   --client-ink: #1e302a;
   --client-muted: #5e7065;
   --client-line: #e0e7e2;
@@ -67,7 +67,30 @@
 .client-preview .workspace-redesign.workspace-redesign-client .workspace-nav a.workspace-nav-item[aria-current=page] { border-color: transparent; background: var(--client-mint); color: #103a28; font-weight: 650; }
 .client-preview .workspace-redesign.workspace-redesign-client .workspace-nav a.workspace-nav-item[aria-current=page] svg { color: #116a45; }
 .client-preview .workspace-redesign-client .workspace-nav-secondary { border-color: #315146; margin-top: 18px; padding-top: 12px; }
-.client-preview .workspace-redesign-client .workspace-nav-secondary summary { color: #a8c0b1; font-size: 12px; }
+.client-preview .workspace-redesign-client .workspace-nav-secondary summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: #c9dbd0;
+  font-size: 13px;
+  list-style: none;
+}
+.client-preview .workspace-nav-secondary summary::-webkit-details-marker { display: none; }
+.client-preview .workspace-nav-secondary summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.client-preview .workspace-nav-secondary[open] > summary::after,
+.client-preview .workspace-nav-secondary details[open] > summary::after { transform: rotate(225deg); }
+.client-preview .client-secondary-shell .empty-workspace { background: var(--client-surface); border-color: var(--client-line); }
 .client-preview .workspace-redesign-client .workspace-nav-secondary summary:hover { background: #1c3b30; }
 .client-preview .workspace-redesign-client .workspace-nav-secondary a { min-height: 39px; font-size: 12px; }
 .client-preview .workspace-redesign.workspace-redesign-client .workspace-nav .workspace-booking-action { min-height: 42px; margin-top: 16px; padding: 10px 12px; border: 1px solid #49735c; border-radius: 8px; background: #1b3e30; color: #eff9f2; font-size: 12px; }
@@ -329,3 +352,13 @@ body:has(.nitido-language-bar) .client-preview .client-preview-language { displa
  .client-preview .client-preview-language .nitido-language-selector > span { display:none; }
  .client-preview .client-preview-language select { width:116px; max-width:116px; min-height:34px; padding:5px 7px; font-size:16px; }
 }
+
+.client-preview .assessment-workspace .assisted-journey {
+  background: var(--client-surface);
+  border-color: var(--client-line);
+  color: var(--client-ink);
+}
+.client-preview .assessment-workspace .booking-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.client-preview .assessment-workspace .booking-fields > label { min-width: 0; }

@@ -2,40 +2,38 @@ import {describe,it,expect} from 'vitest';
 import {createElement as h,type ComponentProps} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {NextIntlClientProvider} from 'next-intl';
-import {ALL_EU_LANGUAGES,LANGUAGES,asLocale,selectLocale,hasSupportedLanguage} from './locales';
+import {LANGUAGES,asLocale,selectLocale,hasSupportedLanguage} from './locales';
 import {textKey,translateText,translateTemplate} from './text';
 import {UiText,UiTemplate,UiElement} from '@/components/UiText';
 import {UiDate} from '@/components/UiDate';
 import source from '../../messages/ro.json';
 
 describe('language negotiation',()=>{
-  it('exposes only the nine complete languages and accepts their regional/device tags',()=>{
-    expect(new Set(ALL_EU_LANGUAGES.map(([code])=>code)).size).toBe(24);
-    expect(LANGUAGES.map(([code])=>code)).toEqual(['bg','hr','cs','da','nl','en','fr','de','ro']);
-    for(const [locale] of LANGUAGES)expect(asLocale(`${locale.toUpperCase()}-EU`)).toBe(locale);
-    expect(asLocale('../../en')).toBeUndefined();
-    expect(asLocale('ru')).toBeUndefined();
-    expect(asLocale('ga-IE')).toBeUndefined();
-    expect(selectLocale('it','it-IT,en;q=0.8','IT')).toBe('en');
-    expect(selectLocale('it','it-IT','IT')).toBe('en');
+  it('offers only Romanian and English, including regional preferences',()=>{
+    expect(LANGUAGES.map(([code])=>code)).toEqual(['ro','en']);
+    expect(asLocale('en_US')).toBe('en');
+    expect(asLocale('ro-MD')).toBe('ro');
+    for (const tag of ['bg','hr','cs','da','nl','fr','de','../../en']) expect(asLocale(tag)).toBeUndefined();
   });
-  it('gives a manual preference priority over device language and country',()=>{
-    expect(selectLocale('de','fr-FR,en;q=0.8','FR')).toBe('de');
-    expect(selectLocale('invalid','fr-FR,en;q=0.8','DE')).toBe('de');
+  it('honors supported saved preferences and renegotiates retired ones',()=>{
+    expect(selectLocale('en','ro','RO')).toBe('en');
+    expect(selectLocale('ro','en','GB')).toBe('ro');
+    expect(selectLocale('fr','en','RO')).toBe('ro');
+    expect(selectLocale('de','en-US','DE')).toBe('en');
+    expect(selectLocale('cs','fr-FR',null)).toBe('ro');
   });
-  it('respects q weights, q=0 and malformed preferences',()=>{
-    expect(selectLocale(null,'fr;q=0,en-US;q=0.6,de;q=0.9','BE')).toBe('de');
-    expect(selectLocale(null,'fr;q=oops,en;q=1.2,da;q=0.8','BE')).toBe('da');
-    expect(selectLocale(null,'ja-JP,fr;q=0','FR')).toBe('fr');
-    expect(hasSupportedLanguage('ja-JP,fr;q=0')).toBe(false);
+  it('respects browser quality weights, including unsupported preferences',()=>{
+    expect(selectLocale(null,'fr,ro;q=0.5,en;q=0.9')).toBe('en');
+    expect(selectLocale(null,'de,ro;q=0,en;q=0.3')).toBe('en');
+    expect(hasSupportedLanguage('fr,de,en;q=0,ro;q=oops')).toBe(false);
   });
-  it('uses IP country before browser language and does not guess in multilingual countries',()=>{
-    expect(selectLocale(null,'en-US,en;q=0.9','RO')).toBe('ro');
-    expect(selectLocale(null,'en-GB','FR')).toBe('fr');
-    expect(selectLocale('en','ro-RO','RO')).toBe('en');
-    expect(selectLocale(null,'ja-JP','FR')).toBe('fr');
-    expect(selectLocale(null,null,'BE')).toBe('en');
-    expect(selectLocale(null,null,'IE')).toBe('en');
+  it('keeps country defaults and falls back when a country language is unavailable',()=>{
+    expect(selectLocale(null,'en','RO')).toBe('ro');
+    expect(selectLocale(null,'en','MD')).toBe('ro');
+    expect(selectLocale(null,'ro','GB')).toBe('en');
+    expect(selectLocale(null,'ro','FR')).toBe('ro');
+    expect(selectLocale(null,'de','DE')).toBe('en');
+    expect(selectLocale(null,null,null)).toBe('ro');
   });
 });
 

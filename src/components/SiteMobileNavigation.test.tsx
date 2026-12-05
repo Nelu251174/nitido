@@ -45,3 +45,14 @@ it.each(['client', 'firma'] as const)('preserves the %s account destinations on 
   const hrefs = [...container.querySelectorAll('a')].map(a => a.getAttribute('href'));
   expect(hrefs).toEqual(role === 'firma' ? ['/', '/firma', '/firma/mesaje', '/firma'] : ['/', '/client/rezervari', '/client/mesaje', '/client/cont']);
 });
+
+it.each(['/dosare', '/remedieri', '/colaborari', '/echipa', '/invitatie'])('uses account navigation on %s and keeps guest navigation available', async path => {
+  state.path = path;
+  await render();
+  expect(container.querySelectorAll('nav a')).toHaveLength(4);
+  for (const role of ['client', 'firma'] as const) {
+    state.user = {role};
+    await render();
+    expect(container.querySelector('nav')).toBeNull();
+  }
+});

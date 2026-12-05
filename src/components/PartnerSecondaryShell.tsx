@@ -10,6 +10,12 @@ import {DesignIcon} from '@/components/DesignIcon';
 import {UiElement,UiText} from '@/components/UiText';
 
 const secondaryPartnerRoutes=new Set([
+  '/firma/angajati',
+  '/firma/dosare',
+  '/remedieri',
+  '/colaborari',
+  '/echipa',
+  '/invitatie',
   '/firma/programari',
   '/firma/intervale-libere',
   '/firma/planificare',

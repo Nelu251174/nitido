@@ -18,6 +18,6 @@ for(const locale of manifest.locales){
   // Booking links stay identical across locales; translations never change routing.
   for(const href of ['/pentru-cei-dragi','/client/planul-casei','/client/pregatire-oaspeti','/client/rutina','/intervale-libere','/client/descrie-prin-poze'])expect(html).toContain(`href="${href}"`);
   const badgeHtml=renderToStaticMarkup(<span>{catalog[textKey('NEW')]}</span>).slice(6,-7);
-  expect(html.split(`>${badgeHtml}<`).length-1).toBe(10);
+  expect(html).not.toContain(`>${badgeHtml}<`);
  });
 }
