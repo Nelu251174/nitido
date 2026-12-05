@@ -30,7 +30,8 @@ try{
   const fixtures=[
     {name:'Romanian IP overrides English browser',ip:'86.120.0.1',browser:'en-US,en;q=0.9',expected:'ro'},
     {name:'First client address in proxy chain',ip:'86.120.0.1, 172.18.0.1',browser:'en-US',expected:'ro'},
-    {name:'French IP overrides English browser',ip:'82.120.0.1',browser:'en-US',expected:'fr'},
+    {name:'French IP falls back to English',ip:'82.120.0.1',browser:'en-US',expected:'en'},
+    {name:'Retired French preference on Romanian IP',ip:'86.120.0.1',browser:'fr-FR',manual:'fr',expected:'ro'},
     {name:'Saved English overrides Romanian IP',ip:'86.120.0.1',browser:'ro-RO',manual:'en',expected:'en'},
     {name:'Unknown country falls back to browser',ip:'192.0.2.1',browser:'en-US',expected:'en'},
     {name:'Unknown country and unsupported browser default to Romanian',ip:'192.0.2.1',browser:'ja-JP',expected:'ro'},
@@ -44,6 +45,8 @@ try{
     assert.equal(response.status,200,fixture.name);
     const html=await response.text();
     assert.equal(html.match(/<html[^>]*\blang="([^"]+)"/)?.[1],fixture.expected,fixture.name);
+    const options = [...html.matchAll(/<option[^>]*\blang="([a-z]+)"/g)].map(match=>match[1]);
+    assert.deepEqual([...new Set(options)], ['ro','en'], fixture.name);
     assert.match(response.headers.get('cache-control')??'',/no-store/,fixture.name);
     console.log('Passed: '+fixture.name);
   }
